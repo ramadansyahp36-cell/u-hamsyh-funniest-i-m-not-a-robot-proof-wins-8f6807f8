@@ -46,6 +46,11 @@ def check(text: str) -> None:
     for token in ("password", "dog", "crying"):
         if token not in lowered:
             raise ValueError("entry must contain the human detail %r" % token)
+    # Freshness guard: refuse the stale gags (the "recalculating" joke and
+    # the traffic-light CAPTCHA line) so a tired line can never ship.
+    for stale in ("recalculating", "traffic light"):
+        if stale in lowered:
+            raise ValueError("entry must not reuse the stale gag %r" % stale)
 
 
 def main(argv) -> int:
